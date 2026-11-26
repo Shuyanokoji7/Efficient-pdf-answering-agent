@@ -1,0 +1,10 @@
+# Core (already present on this machine)
+PyMuPDF>=1.24
+scikit-learn>=1.4
+numpy>=1.26
+
+# Local model runtime - install from the prebuilt CPU wheel index:
+#   pip install llama-cpp-python==0.3.19 \
+#       --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# Building from source on Windows needs a C compiler; the wheel avoids that.
+llama-cpp-python==0.3.19

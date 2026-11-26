@@ -1,0 +1,24 @@
+# Local model weights (multi-GB GGUF files, downloaded on first run)
+models/
+
+# Source PDF — a copyrighted journal article, not redistributed here
+*.pdf
+
+# Generated artefacts
+index/
+report.md
+questions.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

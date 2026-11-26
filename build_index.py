@@ -15,7 +15,8 @@ from pdfagent.ingest import build_corpus, save_corpus
 
 def main() -> int:
     if not C.PDF_PATH.exists():
-        print(f"PDF not found: {C.PDF_PATH}")
+        print(f"No PDF found in {C.ROOT}")
+        print("  put the article there (any filename), or set PDFAGENT_PDF")
         return 1
 
     print(f"Reading {C.PDF_PATH.name}")

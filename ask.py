@@ -44,7 +44,9 @@ def main() -> int:
     args = ap.parse_args()
 
     if not C.PDF_PATH.exists():
-        print(f"PDF not found: {C.PDF_PATH}", file=sys.stderr)
+        print(f"No PDF found in {C.ROOT}", file=sys.stderr)
+        print("  put the article there (any filename), or set PDFAGENT_PDF",
+              file=sys.stderr)
         return 1
 
     if args.tier and not args.model:

@@ -16,7 +16,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PDF_PATH = ROOT / "Guha Thakurta_Print_Iconography_2faaa7d0-1aa8-4a81-8105-2e45f5099c56.pdf"
+
+def find_pdf(root: Path = ROOT) -> Path:
+    """The PDF to answer questions about.
+
+    PDFAGENT_PDF wins if it is set; otherwise the first *.pdf sitting in the
+    project root, alphabetically, so a run is reproducible when several are
+    present. With no PDF at all the returned path simply does not exist, and
+    callers report that to the user.
+    """
+    override = os.environ.get("PDFAGENT_PDF")
+    if override:
+        return Path(override).expanduser().resolve()
+    found = sorted(root.glob("*.pdf"), key=lambda p: p.name.lower())
+    return found[0] if found else root / "document.pdf"
+
+
+PDF_PATH = find_pdf()
 INDEX_DIR = ROOT / "index"
 MODELS_DIR = ROOT / "models"
 CORPUS_FILE = INDEX_DIR / "corpus.json"
